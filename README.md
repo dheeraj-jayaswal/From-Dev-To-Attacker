@@ -4,7 +4,7 @@
 
 **A field journal on why vulnerabilities exist — not just how to exploit them.**
 
-*Written from 9+ years of hands-on Web App & API penetration testing across
+*Written from 10+ years of hands-on Web App & API penetration testing across
 Income Tax, Banking, Retail, E-commerce, Freight Logistics, and Education platforms —
 by someone who spent years writing the code attackers now target.*
 
@@ -26,7 +26,7 @@ of this repository: I've written the kind of code that gets exploited, so I know
 which shortcuts, deadline pressures, and assumptions lead to it.
 
 I'm currently a Principal Penetration Tester at VikingCloud (previously Technology Lead – Offensive
-Security at Infosys), with 16+ years in IT and 9+ years focused on Web Application & API Penetration Testing. Every write-up
+Security at Infosys), with 16+ years in IT and 10+ years focused on Web Application & API Penetration Testing. Every write-up
 here reflects real patterns seen across professional engagements (sanitised and
 anonymised — no client-identifying detail is ever included).
 
@@ -132,7 +132,7 @@ I approach every engagement in three phases:
 - 🌍 **Location** — Dublin, County Dublin, Ireland
 - 💼 **Role** — Principal Penetration Testing Consultant | VikingCloud (previously Technology Lead – Offensive Security, Infosys Limited)
 - 🎯 **Primary Focus** — Web Application & API Security — Offensive Security Consulting
-- 🏆 **Experience** — 16+ Years in IT | 9+ Years in Offensive Security
+- 🏆 **Experience** — 16+ Years in IT | 10+ Years in Offensive Security
 - 🔎 **Edge** — Started as a full-stack developer (ASP.NET / SQL Server) — I think like a developer and attack like a hacker
 - 🎓 **Pursuing** — OSWE — OffSec Web Expert (OSCE3 track)
 - 🏢 **Domains** — Income Tax · Banking · Retail · E-commerce · Freight Logistics · Education
