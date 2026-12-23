@@ -254,7 +254,7 @@ curl -s -b "PHPSESSID=$SID; security=low" http://localhost:4280/ | grep -oE '/vu
 <!-- ===================== 01 BRUTE FORCE ===================== -->
 <section class="mod" id="m1">
   <h3><span class="mn">01 · Brute Force</span></h3>
-  <div class="meta"><span class="pill p-info">OWASP A07:2021 Identification &amp; Auth Failures</span><span class="pill p-cwe">CWE-307</span><span class="pill p-cwe">CWE-799</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
+  <div class="meta"><span class="pill p-info">OWASP A07:2025 Authentication Failures</span><span class="pill p-cwe">CWE-307</span><span class="pill p-cwe">CWE-799</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
   <p>Login form with no (Low) / weak (Med/High) anti-automation. Target <code>admin</code>; wordlist e.g. <code>rockyou.txt</code> with <code>password</code> seeded in.</p>
 
   <details><summary><span class="lv lv-low">LOW</span> GET creds, no protection <span class="stars">★</span><span class="sp">reveal</span></summary>
@@ -291,7 +291,7 @@ curl -s -b "PHPSESSID=$SID; security=low" http://localhost:4280/ | grep -oE '/vu
 <!-- ===================== 02 COMMAND INJECTION ===================== -->
 <section class="mod" id="m2">
   <h3><span class="mn">02 · Command Injection</span></h3>
-  <div class="meta"><span class="pill p-info">OWASP A03:2021 Injection</span><span class="pill p-cwe">CWE-78</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
+  <div class="meta"><span class="pill p-info">OWASP A05:2025 Injection</span><span class="pill p-cwe">CWE-78</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
   <p>A "ping" box passes your input into a shell <code>ping</code>. Linux containers use <code>ping -c 4 &lt;ip&gt;</code>.</p>
 
   <details><summary><span class="lv lv-low">LOW</span> raw concatenation <span class="stars">★</span><span class="sp">reveal</span></summary>
@@ -330,7 +330,7 @@ $(id)        <span class="c"># command substitution</span></pre>
 <!-- ===================== 03 CSRF ===================== -->
 <section class="mod" id="m3">
   <h3><span class="mn">03 · CSRF</span></h3>
-  <div class="meta"><span class="pill p-info">OWASP A01:2021 Broken Access Control</span><span class="pill p-cwe">CWE-352</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
+  <div class="meta"><span class="pill p-info">OWASP A01:2025 Broken Access Control</span><span class="pill p-cwe">CWE-352</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
   <p>A "change password" form. Goal: craft a page that changes the victim's password when they visit it while logged in.</p>
 
   <details><summary><span class="lv lv-low">LOW</span> GET, no token <span class="stars">★</span><span class="sp">reveal</span></summary>
@@ -370,7 +370,7 @@ fetch('/vulnerabilities/csrf/').then(r=&gt;r.text()).then(h=&gt;{
 <!-- ===================== 04 FILE INCLUSION ===================== -->
 <section class="mod" id="m4">
   <h3><span class="mn">04 · File Inclusion (LFI / RFI)</span></h3>
-  <div class="meta"><span class="pill p-info">OWASP A03:2021 Injection</span><span class="pill p-cwe">CWE-98</span><span class="pill p-cwe">CWE-22</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
+  <div class="meta"><span class="pill p-info">OWASP A05:2025 Injection</span><span class="pill p-cwe">CWE-98</span><span class="pill p-cwe">CWE-22</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
   <p><code>?page=include.php</code> passes a filename into PHP <code>include()</code>. LFI reads/executes local files; RFI (if <code>allow_url_include=On</code>) pulls a remote shell.</p>
 
   <details><summary><span class="lv lv-low">LOW</span> no filtering <span class="stars">★</span><span class="sp">reveal</span></summary>
@@ -451,7 +451,7 @@ http://localhost:4280/hackable/uploads/shell.php?c=id</pre>
 <!-- ===================== 06 INSECURE CAPTCHA ===================== -->
 <section class="mod" id="m6">
   <h3><span class="mn">06 · Insecure CAPTCHA</span></h3>
-  <div class="meta"><span class="pill p-info">OWASP A04:2021 Insecure Design / A07</span><span class="pill p-cwe">CWE-287</span><span class="pill p-cwe">CWE-841</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
+  <div class="meta"><span class="pill p-info">OWASP A06:2025 Insecure Design / A07</span><span class="pill p-cwe">CWE-287</span><span class="pill p-cwe">CWE-841</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
   <p>A two-step "change password with reCAPTCHA" flow. The bug is <b>flawed multi-step logic</b>, not the CAPTCHA crypto. Needs reCAPTCHA keys configured to render, but the logic flaw is the lesson.</p>
 
   <details><summary><span class="lv lv-low">LOW</span> trust a client "step" flag <span class="stars">★★</span><span class="sp">reveal</span></summary>
@@ -492,7 +492,7 @@ User-Agent: reCAPTCHA
 <!-- ===================== 07 SQLi ===================== -->
 <section class="mod" id="m7">
   <h3><span class="mn">07 · SQL Injection</span></h3>
-  <div class="meta"><span class="pill p-info">OWASP A03:2021 Injection</span><span class="pill p-cwe">CWE-89</span><span class="pill p-ok">EVIDENCE: VERIFIED on this instance</span></div>
+  <div class="meta"><span class="pill p-info">OWASP A05:2025 Injection</span><span class="pill p-cwe">CWE-89</span><span class="pill p-ok">EVIDENCE: VERIFIED on this instance</span></div>
   <p><b>The bug:</b> the "User ID" box is dropped into <code>SELECT first_name, last_name FROM users WHERE user_id = '$id'</code>. Two columns come back, so every UNION below selects <b>two</b> columns. <b>Goal:</b> read data you shouldn't — ending with the five password hashes.</p>
   <div class="runbar">▶ <b>Run it:</b> log in → left menu <b>SQL Injection</b> → set <b>DVWA Security = Low</b> (DVWA Security menu) → the input is the <b>User ID</b> text box.</div>
 
@@ -568,7 +568,7 @@ User-Agent: reCAPTCHA
 <!-- ===================== 08 BLIND SQLi ===================== -->
 <section class="mod" id="m8">
   <h3><span class="mn">08 · SQL Injection (Blind)</span></h3>
-  <div class="meta"><span class="pill p-info">OWASP A03:2021 Injection</span><span class="pill p-cwe">CWE-89</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
+  <div class="meta"><span class="pill p-info">OWASP A05:2025 Injection</span><span class="pill p-cwe">CWE-89</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
   <p>Same query, but the app returns only "User ID exists / missing" — no data. Infer bit-by-bit via boolean and time.</p>
 
   <details><summary><span class="lv lv-low">LOW</span> boolean &amp; time-based <span class="stars">★★</span><span class="sp">reveal</span></summary>
@@ -605,7 +605,7 @@ User-Agent: reCAPTCHA
 <!-- ===================== 09 WEAK SESSION IDS ===================== -->
 <section class="mod" id="m9">
   <h3><span class="mn">09 · Weak Session IDs</span></h3>
-  <div class="meta"><span class="pill p-info">OWASP A07:2021 Identification &amp; Auth Failures</span><span class="pill p-cwe">CWE-330</span><span class="pill p-cwe">CWE-384</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
+  <div class="meta"><span class="pill p-info">OWASP A07:2025 Authentication Failures</span><span class="pill p-cwe">CWE-330</span><span class="pill p-cwe">CWE-384</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
   <p>A "Generate" button issues a <code>dvwaSession</code> cookie. Analyse its predictability across levels. Capture several in Burp Sequencer or just by clicking + reading <code>Set-Cookie</code>.</p>
 
   <details><summary><span class="lv lv-low">LOW</span> sequential integer <span class="stars">★</span><span class="sp">reveal</span></summary>
@@ -636,7 +636,7 @@ User-Agent: reCAPTCHA
 <!-- ===================== 10 DOM XSS ===================== -->
 <section class="mod" id="m10">
   <h3><span class="mn">10 · XSS (DOM)</span></h3>
-  <div class="meta"><span class="pill p-info">OWASP A03:2021 Injection</span><span class="pill p-cwe">CWE-79</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
+  <div class="meta"><span class="pill p-info">OWASP A05:2025 Injection</span><span class="pill p-cwe">CWE-79</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
   <p>A language dropdown writes <code>?default=</code> into the DOM client-side (no server round-trip for the sink). Payload lives in the fragment/query and is parsed by JS.</p>
 
   <details><summary><span class="lv lv-low">LOW</span> raw <code>document.write</code> sink <span class="stars">★</span><span class="sp">reveal</span></summary>
@@ -669,7 +669,7 @@ User-Agent: reCAPTCHA
 <!-- ===================== 11 REFLECTED XSS ===================== -->
 <section class="mod" id="m11">
   <h3><span class="mn">11 · XSS (Reflected)</span></h3>
-  <div class="meta"><span class="pill p-info">OWASP A03:2021 Injection</span><span class="pill p-cwe">CWE-79</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
+  <div class="meta"><span class="pill p-info">OWASP A05:2025 Injection</span><span class="pill p-cwe">CWE-79</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
   <p>A "name" box is reflected into the response unescaped.</p>
 
   <details><summary><span class="lv lv-low">LOW</span> raw reflection <span class="stars">★</span><span class="sp">reveal</span></summary>
@@ -704,7 +704,7 @@ User-Agent: reCAPTCHA
 <!-- ===================== 12 STORED XSS ===================== -->
 <section class="mod" id="m12">
   <h3><span class="mn">12 · XSS (Stored)</span></h3>
-  <div class="meta"><span class="pill p-info">OWASP A03:2021 Injection</span><span class="pill p-cwe">CWE-79</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
+  <div class="meta"><span class="pill p-info">OWASP A05:2025 Injection</span><span class="pill p-cwe">CWE-79</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
   <p>Guestbook (name + message) persisted to DB and shown to every visitor → persistent, higher impact. Watch the <code>maxlength</code> on the message box (client-side only — strip it in Burp/DevTools).</p>
 
   <details><summary><span class="lv lv-low">LOW</span> raw store &amp; render <span class="stars">★</span><span class="sp">reveal</span></summary>
@@ -738,7 +738,7 @@ User-Agent: reCAPTCHA
 <!-- ===================== 13 CSP BYPASS ===================== -->
 <section class="mod" id="m13">
   <h3><span class="mn">13 · Content Security Policy (CSP) Bypass</span></h3>
-  <div class="meta"><span class="pill p-info">OWASP A05:2021 Security Misconfiguration</span><span class="pill p-cwe">CWE-693</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
+  <div class="meta"><span class="pill p-info">OWASP A02:2025 Security Misconfiguration</span><span class="pill p-cwe">CWE-693</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
   <p>Teaches that a <b>misconfigured</b> CSP gives false assurance. Each level ships a different policy; you read the <code>Content-Security-Policy</code> header and find the weakness.</p>
 
   <details><summary><span class="lv lv-low">LOW</span> allowlists an external host you control <span class="stars">★★</span><span class="sp">reveal</span></summary>
@@ -773,7 +773,7 @@ User-Agent: reCAPTCHA
 <!-- ===================== 14 JAVASCRIPT ===================== -->
 <section class="mod" id="m14">
   <h3><span class="mn">14 · JavaScript Attacks</span></h3>
-  <div class="meta"><span class="pill p-info">OWASP A04:2021 Insecure Design</span><span class="pill p-cwe">CWE-602</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
+  <div class="meta"><span class="pill p-info">OWASP A06:2025 Insecure Design</span><span class="pill p-cwe">CWE-602</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
   <p>Submit the word the page asks for, but it's gated by a client-side JS routine that computes a token from your input. Lesson: <b>client-side logic is never a trust boundary.</b> Read the JS, replicate the token, or just call the function.</p>
 
   <p class="map">Objective at every level: submit the phrase <code>success</code> with a <code>token</code> the server accepts. The phrase is always <code>success</code>; only how the token is derived changes. <span class="pill p-ok">FACT: Verified</span> (from module source).</p>
@@ -818,7 +818,7 @@ token_part_2('XX');       <span class="c"># token = sha256("XX"+token)</span>
 <!-- ===================== 15 AUTHORISATION BYPASS ===================== -->
 <section class="mod" id="m15">
   <h3><span class="mn">15 · Authorisation Bypass</span></h3>
-  <div class="meta"><span class="pill p-info">OWASP A01:2021 Broken Access Control</span><span class="pill p-cwe">CWE-285</span><span class="pill p-cwe">CWE-639</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
+  <div class="meta"><span class="pill p-info">OWASP A01:2025 Broken Access Control</span><span class="pill p-cwe">CWE-285</span><span class="pill p-cwe">CWE-639</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
   <p>Added in 2.x. The <b>Authorisation Bypass</b> tab is only shown to <code>admin</code> in the sidebar — but visibility ≠ enforcement. Two endpoints under <code>/authbypass/</code>: <code>get_user_data.php</code> and <code>change_user_details.php</code> (<span class="pill p-ok">FACT: Verified</span>). Log in as a non-admin (<code>gordonb:abc123</code>) and hit them directly.</p>
 
   <details><summary><span class="lv lv-low">LOW</span> no authz check at all <span class="stars">★★</span><span class="sp">reveal</span></summary>
@@ -862,7 +862,7 @@ curl -b "PHPSESSID=$SID_gordon; security=medium" -X POST -H 'Content-Type: appli
 <!-- ===================== 16 OPEN HTTP REDIRECT ===================== -->
 <section class="mod" id="m16">
   <h3><span class="mn">16 · Open HTTP Redirect</span></h3>
-  <div class="meta"><span class="pill p-info">OWASP A01:2021 Broken Access Control</span><span class="pill p-cwe">CWE-601</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
+  <div class="meta"><span class="pill p-info">OWASP A01:2025 Broken Access Control</span><span class="pill p-cwe">CWE-601</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
   <p>Added in 2.x. A <code>?redirect=</code> param drives a <code>Location</code> redirect with no/weak destination validation. (<span class="pill p-ok">FACT: Verified</span> — module exists.)</p>
 
   <details><summary><span class="lv lv-low">LOW</span> redirect anywhere <span class="stars">★</span><span class="sp">reveal</span></summary>
@@ -897,7 +897,7 @@ curl -b "PHPSESSID=$SID_gordon; security=medium" -X POST -H 'Content-Type: appli
 <!-- ===================== 17 CRYPTOGRAPHY ===================== -->
 <section class="mod" id="m17">
   <h3><span class="mn">17 · Cryptography</span></h3>
-  <div class="meta"><span class="pill p-info">OWASP A02:2021 Cryptographic Failures</span><span class="pill p-cwe">CWE-327</span><span class="pill p-cwe">CWE-326</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
+  <div class="meta"><span class="pill p-info">OWASP A04:2025 Cryptographic Failures</span><span class="pill p-cwe">CWE-327</span><span class="pill p-cwe">CWE-326</span><span class="pill p-warn">FACT: Likely (mappings)</span></div>
   <p>The most advanced module — genuinely close to real crypto review. Escalates <b>XOR → AES-ECB block manipulation → AES-CBC IV bit-flip / padding oracle</b>. DVWA ships the attack scripts (<code>source/ecb_attack.php</code>, <code>source/oracle_attack.php</code>) you can read and adapt. <span class="pill p-ok">FACT: Verified</span> (from your source).</p>
 
   <details><summary><span class="lv lv-low">LOW</span> XOR "encryption", key <code>wachtwoord</code> <span class="stars">★★</span><span class="sp">reveal</span></summary>
@@ -988,7 +988,7 @@ curl -s http://localhost:4280/vulnerabilities/api/v1/user/1         <span class=
 <!-- ===================== BAC (BONUS) ===================== -->
 <section class="mod" id="mbac">
   <h3><span class="mn">19 · Broken Access Control <span style="font-size:13px;color:var(--acc2)">(undocumented bonus)</span></span></h3>
-  <div class="meta"><span class="pill p-info">OWASP A01:2021 Broken Access Control</span><span class="pill p-cwe">CWE-639 IDOR</span><span class="pill p-bad">Not in your sidebar menu</span><span class="pill p-ok">FACT: Verified (exists on disk)</span></div>
+  <div class="meta"><span class="pill p-info">OWASP A01:2025 Broken Access Control</span><span class="pill p-cwe">CWE-639 IDOR</span><span class="pill p-bad">Not in your sidebar menu</span><span class="pill p-ok">FACT: Verified (exists on disk)</span></div>
   <p>Your checkout has a <b>whole extra module</b> that isn't linked in the left menu: <code>vulnerabilities/bac/</code> (title "Vulnerability: Broken Access Control"). Browse to it directly:</p>
   <pre>http://localhost:4280/vulnerabilities/bac/</pre>
   <p>It's a <b>"view user profile by ID"</b> form (<code>?user_id=1&amp;action=View+Profile</code>) backed by an <code>bac_log</code> table and a <code>role</code> column added to <code>users</code> — a purpose-built <b>IDOR</b> lab: change <code>user_id</code> to read other users' profiles, and check whether the access is logged/authorised per the security level. This is exactly the "documented and undocumented vulnerabilities" the DVWA home page warns about — good forced-browsing practice (finding functionality that exists but isn't linked).</p>
@@ -1077,7 +1077,7 @@ Secondary finding: passwords stored as UNSALTED MD5 (admin &amp; smithy share a
   hash). CWE-916 weak hash + CWE-759 missing salt.
 
 CWE:    CWE-89 (SQL Injection)            [FACT: Verified - canonical]
-OWASP:  A03:2021 Injection                [FACT: Likely - reconfirm edition]
+OWASP:  A05:2025 Injection                [FACT: Likely - reconfirm edition]
 
 Remediation (ref impossible.php):
   - PDO prepared statement w/ bound :id + is_numeric() guard.
